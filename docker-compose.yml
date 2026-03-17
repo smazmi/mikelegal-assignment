@@ -14,5 +14,16 @@ services:
       timeout: 5s
       retries: 5
 
+  api:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://legal_user:legal_pass@db:5432/legal_docs
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   postgres_data:
